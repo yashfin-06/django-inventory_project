@@ -1,0 +1,14 @@
+{% extends 'inventory/base.html' %}
+{% block title %}Update Product{% endblock %}
+
+{% block content %}
+
+<h2>Update Product</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-success">Update</button>
+</form>
+
+{% endblock %}

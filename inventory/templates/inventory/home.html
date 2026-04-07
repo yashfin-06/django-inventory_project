@@ -1,0 +1,71 @@
+{% extends 'inventory/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Stats -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6>Total Products</h6>
+            <h3>{{ data|length }}</h3>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card text-white p-3" style="background: linear-gradient(45deg, #ff6a00, #ee0979);">
+            <h6>Total Products</h6>
+            <h2>{{ data|length }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white p-3" style="background: linear-gradient(45deg, #36d1dc, #5b86e5);">
+            <h6>Total Value</h6>
+            <h2>₹ {{ data|length|add:0 }}00</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Add Product -->
+<div class="card p-3 mb-4">
+    <h5>Add Product</h5>
+    
+    
+        <a href="{% url 'add' %}" class="btn btn-primary">+ Add Product</a>
+        
+
+</div>
+    
+<!-- Product List --> 
+<div class="card p-3">
+    <h5>Product List</h5>
+    <table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Action</th> 
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in data %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>₹ {{ product.price }}</td>
+            <td>
+                <a href="{% url 'update' product.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'delete' product.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}
